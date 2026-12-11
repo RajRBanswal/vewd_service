@@ -1,0 +1,25 @@
+/* css/animations.css */
+/* Add minor CSS animations here if needed. Most heavy lifting done by GSAP in JS */
+
+/* Simple fade in utility */
+.fade-in {
+    animation: fadeIn var(--duration-normal) var(--ease-out) forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Image reveal clip-path */
+.image-reveal-mask {
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+    /* GSAP will animate this to (0 0, 100% 0, 100% 100%, 0 100%) */
+}

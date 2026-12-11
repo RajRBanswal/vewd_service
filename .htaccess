@@ -1,0 +1,30 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{SERVER_PORT} !^443$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
+RewriteCond %{HTTP_HOST} ^ewebdigital\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.ewebdigital\.com$
+RewriteRule ^web\-design\-development\-company\,html$ "https\:\/\/ewebdigital\.com\/web\-design\-development\-company" [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^ewebdigital\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.ewebdigital\.com$
+RewriteRule ^index\.php$ "https\:\/\/www.ewebdigital\.com\/" [R=301,L]
+RewriteRule ^index\.html$ "https\:\/\/www.ewebdigital\.com\/" [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^ewebdigital.com [NC]
+RewriteRule ^(.*)$ https://www.ewebdigital.com/$1 [L,R=301]
+
+# RewriteRule ^seo-service-provider-company-in-aurangabad seo.html [NC,L]
+# RewriteRule ^social-media-marketing-service-provider-company-in-aurangabad smo.html [NC,L]
+
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# This domain inherits the “PHP” package.
+# php -- END cPanel-generated handler, do not edit

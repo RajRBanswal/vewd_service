@@ -1,0 +1,130 @@
+/* css/services-vanilla-animations.css */
+
+/* 1. Page Load Experience */
+body.vanilla-loading {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+body.vanilla-loaded {
+    opacity: 1;
+}
+
+.hero-parallax-bg {
+    position: absolute;
+    top: -5%;
+    left: -5%;
+    width: 110%;
+    height: 110%;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.06);
+    transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+body.vanilla-loaded .hero-parallax-bg {
+    transform: scale(1);
+}
+
+/* 4. Premium Card Hover */
+.premium-card {
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+    transform-style: preserve-3d;
+    position: relative;
+    overflow: hidden;
+}
+.premium-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* 5. Mouse Light Follow */
+.premium-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.2) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+.premium-card:hover::before {
+    opacity: 1;
+}
+
+/* 6. Glass Reflection */
+@keyframes glass-reflect {
+    0% { left: -100%; opacity: 0; }
+    20% { opacity: 0.5; }
+    40% { left: 100%; opacity: 0; }
+    100% { left: 100%; opacity: 0; }
+}
+.glass-panel::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg);
+    animation: glass-reflect 10s infinite;
+}
+
+/* Add basic styles for the new sections */
+.services-hero { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.timeline-section { position: relative; padding: 100px 0; }
+.timeline-line { position: absolute; left: 50%; width: 2px; height: 100%; background: #eee; }
+.timeline-progress { position: absolute; left: 0; width: 100%; background: var(--c-accent); transition: height 0.1s linear; }
+
+/* 15. FAQ Accordion */
+.faq-item { border-bottom: 1px solid #eee; overflow: hidden; }
+.faq-header { padding: 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faq-content { max-height: 0; opacity: 0; transition: max-height 0.4s ease, opacity 0.4s ease; padding: 0 20px; }
+.faq-item.active .faq-content { max-height: 500px; opacity: 1; padding-bottom: 20px; }
+.faq-icon { transition: transform 0.4s ease; }
+.faq-item.active .faq-icon { transform: rotate(180deg); }
+
+/* ============================================================
+   CUSTOM CURSOR — Vanilla Override (service pages)
+   Hides native cursor and makes the VEWD custom cursor visible
+   and dark at all times without GSAP.
+   ============================================================ */
+
+/* Hide native cursor site-wide on service pages */
+*, *::before, *::after { cursor: none !important; }
+
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 100000;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+}
+
+/* The 'V' letter — always visible, dark */
+.v-char {
+    display: inline-block;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #111111;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    line-height: 1;
+}
+
+/* The dark dot below the V */
+.cursor-dot {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    background-color: #111111;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 1 !important;
+}
+
+/* Hover label pill */
+.hover-label {
+    display: none;
+}
+
